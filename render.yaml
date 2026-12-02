@@ -1,0 +1,17 @@
+services:
+  - type: worker
+    name: hasatrade-bot
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: CLAUDE_MODEL
+        value: claude-sonnet-5-5
+      - key: FREE_DAILY_LIMIT
+        value: "3"
+      - key: ANALYSIS_CACHE_TTL_MIN
+        value: "15"
